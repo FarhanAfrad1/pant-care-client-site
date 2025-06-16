@@ -1,8 +1,43 @@
 import React from 'react';
+import { FcGoogle } from 'react-icons/fc';
+import { Link } from 'react-router';
 
 const SignUp = () => {
+    const handleSignUp = () => {
+
+    }
+    const handleSignInWithGoogle = () => {
+
+    }
     return (
-        <div>
+        <div className='w-screen h-screen box-content overflow-hidden relative'>
+            <div className='w-full h-full'>
+                <img src="./auth.png" alt="" className='h-full w-full' />
+            </div>
+            <h2 className='absolute top-[8%] left-[13%] text-4xl font-bold text-[#333333]'>Gardening<br></br>Community Signup</h2>
+            <div className="flex flex-col items-center absolute top-[22%] w-1/3 left-[13%]">
+                <form onSubmit={handleSignUp} className="w-full flex flex-col justify-center items-center gap-5">
+
+                    <input type="text" className="outline-0 p-2 pl-4 rounded-full text-lg font-semibold shadow w-full bg-white border-2 border-[#4CAF50] caret-green-800 text-green-800" placeholder="Name" name='name' />
+
+                    <input type="text" className="outline-0 p-2 pl-4 rounded-full text-lg font-semibold shadow w-full bg-white border-2 border-[#4CAF50] caret-green-800 text-green-800" placeholder="Photo URL" name='photourl' />
+
+                    <input type="email" className="outline-0 p-2 pl-4 rounded-full text-lg font-semibold shadow w-full bg-white border-2 border-[#4CAF50] caret-green-800 text-green-800" placeholder="Email" name='email' />
+
+                    <input type="password" className="outline-0 p-2 pl-4 rounded-full text-lg font-semibold shadow w-full bg-white border-2 border-[#4CAF50] caret-green-800 text-green-800" placeholder="Password" name='password' />
+                    <button className="btn bg-[#FFC107] text-[#333333] mt-4 text-xl w-1/2 mx-auto rounded-full">Signup</button>
+                </form>
+                <span className=' text-center font-medium text-xl text-[#333333]'>or</span>
+                <hr />
+                <div className=''>
+                    <button onClick={handleSignInWithGoogle} className='btn border-3 border-[#4CAF50] px-3 py-1 flex items-center gap-1 rounded-xl text-[#333333] text-lg'>
+                        <FcGoogle size={24} />
+                        <span>Sign up with Google</span>
+                    </button>
+                </div>
+
+                <p className='mt-3 text-[#333333] font-medium'>Already have an account? please <Link to='/login'><span className='text-green-600 underline font-bold'>Login</span></Link></p>
+            </div>
 
         </div>
     );
