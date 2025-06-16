@@ -12,7 +12,7 @@ const Routes = createBrowserRouter([
         children: [
             {
                 index: true,
-                path: '/home',
+                path: '/',
                 element: <Home></Home>
             }
         ]

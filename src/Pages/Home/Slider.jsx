@@ -36,10 +36,10 @@ const Slider = () => {
                             <img src={item.image_url} alt='' className='w-full h-full object-cover' />
 
 
-                            <div className='absolute w-full h-full top-0 left-0 bg-[#212F3C99] z-10'></div>
+                            <div className='absolute w-full h-full top-0 left-0 bg-[#212F3C99] z-10 pointer-events-none'></div>
 
 
-                            <div className='absolute w-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center p-4 z-20 '>
+                            <div className='absolute w-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center p-4 z-50 '>
                                 <h2 className='text-white text-4xl font-extrabold mb-2'>{item.headline.slice(0, item.headline.length - 10)}
                                     <span className='text-green-200'>
                                         <Typewriter
@@ -54,9 +54,8 @@ const Slider = () => {
                                             ]}
                                         />
                                     </span>
-
                                 </h2>
-                                <p className='text-lg text-white mb-4'>{item.body_text}</p>
+                                <p className='text-lg text-white mb-4 w-[80%]'>{item.body_text}</p>
                                 <button className='bg-[#FFC107] text-[#333333] px-3 py-1 rounded-xl text-lg font-medium z-50 cursor-pointer active:scale-95 transition-all'>{item.button_text}</button>
                             </div>
                         </div>

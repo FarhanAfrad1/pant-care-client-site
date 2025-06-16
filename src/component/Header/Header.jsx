@@ -3,7 +3,7 @@ import { NavLink } from 'react-router';
 
 const Header = () => {
     const link = <>
-        <li><NavLink to='/home' className='text-2xl'>Home</NavLink></li>
+        <li><NavLink to='/' className='text-2xl'>Home</NavLink></li>
         <li><NavLink to='/explore-gardeners' className='text-2xl text-[#38170c]'>Explore Gardeners</NavLink></li>
         <li><NavLink to='/browse-tips' className='text-2xl text-[#38170c]'>Browse Tips</NavLink></li>
         <li><NavLink to='/share-a-garden-tip' className='text-2xl text-[#38170c]'>Share a Garden Tip</NavLink></li>
