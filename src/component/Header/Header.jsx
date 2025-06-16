@@ -30,7 +30,9 @@ const Header = () => {
                 </ul>
             </div>
             <div className="navbar-end">
-                <button className='bg-[#FFC107] text-[#333333] px-7 py-2 rounded-lg text-xl font-semibold cursor-pointer active:scale-95 transition-all border-2 border-[#333333]'>Login</button>
+                <NavLink to='/login'>
+                    <button className='bg-[#FFC107] text-[#333333] px-7 py-2 rounded-lg text-xl font-semibold cursor-pointer active:scale-95 transition-all border-2 border-[#333333]'>Login</button>
+                </NavLink>
             </div>
         </div>
     );

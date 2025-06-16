@@ -27,6 +27,13 @@ const Home = () => {
                         }
                     </div>
                 </div>
+                <div className='mt-20'>
+                    <div className='mb-15'>
+                        <h2 className='mb-2 text-3xl font-medium text-[#333333]'>Top Trending Tips: What's Growing Now?</h2>
+                        <hr />
+                        <p className='text-lg text-[#333333] mt-5 font-lora'>Curious about the hottest topics and most sought-after advice in our gardening community? This is where you'll find them! Our "Top Trending Tips" section showcases the most popular and highly-liked gardening insights shared by your fellow enthusiasts. Discover clever hacks, essential plant care secrets, and innovative techniques that are currently captivating gardeners like you. Stay ahead of the curve and get inspired by the knowledge that's truly blossoming in our hub!</p>
+                    </div>
+                </div>
 
             </main>
         </div>

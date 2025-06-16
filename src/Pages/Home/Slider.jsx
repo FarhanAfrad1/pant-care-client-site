@@ -5,12 +5,15 @@ import { Typewriter } from 'react-simple-typewriter'
 const Slider = () => {
     const [current, setCurrent] = useState(0);
     const [eventData, setEnventData] = useState([]);
+
+
     useEffect(() => {
         fetch('http://localhost:5601/event')
             .then(res => res.json())
-            .then(data => setEnventData(data));
-
-    }, [])
+            .then(data => {
+                setEnventData(data);
+            });
+    }, []);
     const next = () => {
         if (current === eventData.length - 1) {
             setCurrent(0)
