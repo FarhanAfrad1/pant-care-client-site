@@ -1,7 +1,6 @@
 import React from 'react';
 
 const ProfileCard = ({ profile }) => {
-    console.log(profile)
     const { name, status, image, totalSharedTips, location,
         primaryInterest } = profile;
     return (

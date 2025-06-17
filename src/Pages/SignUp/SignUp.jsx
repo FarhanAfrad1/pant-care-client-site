@@ -1,9 +1,26 @@
-import React from 'react';
+import React, { use } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { Link } from 'react-router';
+import { AuthContext } from '../../Auth/AuthContext/AuthContext';
 
 const SignUp = () => {
-    const handleSignUp = () => {
+    const { signup } = use(AuthContext);
+    const handleSignUp = (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const name = form.name.value;
+        const photourl = form.photourl.value;
+        const email = form.email.value;
+        const password = form.password.value;
+        console.log(name, photourl, email, password)
+        signup(email, password)
+            .then(result => {
+                console.log(result.user)
+            })
+            .catch(error => {
+                console.log(error)
+            })
+
 
     }
     const handleSignInWithGoogle = () => {

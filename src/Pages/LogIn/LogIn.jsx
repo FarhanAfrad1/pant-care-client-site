@@ -3,7 +3,14 @@ import { FcGoogle } from 'react-icons/fc';
 import { Link } from 'react-router';
 
 const LogIn = () => {
-    const handleLogin = () => {
+    const handleLogin = (e) => {
+        e.preventDefault();
+        // const formObject = new FormData(form);
+        // const formData = Object.fromEntries(formObject.entries());
+        const form = e.target;
+        const email = form.email.value;
+        const password = form.password.value;
+        console.log(email, password)
 
     }
     const handleSignInWithGoogle = () => {
