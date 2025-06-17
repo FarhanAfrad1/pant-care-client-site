@@ -1,8 +1,13 @@
-import React from 'react';
+import React, { use, useState } from 'react';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
 import { Link } from 'react-router';
+import { AuthContext } from '../../Auth/AuthContext/AuthContext';
+import Swal from 'sweetalert2';
 
 const LogIn = () => {
+    const [toggle, setToggle] = useState(true);
+    const { login } = use(AuthContext);
     const handleLogin = (e) => {
         e.preventDefault();
         // const formObject = new FormData(form);
@@ -10,7 +15,24 @@ const LogIn = () => {
         const form = e.target;
         const email = form.email.value;
         const password = form.password.value;
-        console.log(email, password)
+        login(email, password)
+            .then(result => {
+                console.log(result);
+                Swal.fire({
+                    title: "Your login is successful",
+                    icon: "success",
+                    draggable: true
+                });
+            })
+            .catch(error => {
+                Swal.fire({
+                    title: "Oops!",
+                    icon: "error",
+                    draggable: true,
+                    text: error.message
+                });
+            })
+
 
     }
     const handleSignInWithGoogle = () => {
@@ -27,7 +49,14 @@ const LogIn = () => {
 
                     <input type="email" className="outline-0 p-2.5 pl-4 rounded-full text-lg font-medium shadow w-full bg-white border-2 border-[#4CAF50] caret-green-800 text-green-800" placeholder="Email" name='email' />
 
-                    <input type="password" className="outline-0 p-2.5 pl-4 rounded-full text-lg font-medium shadow w-full bg-white border-2 border-[#4CAF50] caret-green-800 text-green-800" placeholder="Password" name='password' />
+                    <div className='w-full relative'>
+                        <input type={`${toggle ? "password" : "text"}`} className="outline-0 p-2 pl-4 rounded-full text-lg font-semibold shadow w-full bg-white border-2 border-[#4CAF50] caret-green-800 text-green-800" placeholder="Password" name='password' />
+                        <span className='absolute top-[27%] right-[20px] cursor-pointer' onClick={() => setToggle(!toggle)}>
+                            {
+                                !toggle ? <FaEye size={25} fill='#166319'></FaEye> : <FaEyeSlash size={25} fill='#166319'></FaEyeSlash>
+                            }
+                        </span>
+                    </div>
                     <button className="btn bg-[#FFC107] text-[#333333] mt-4 text-xl w-1/2 mx-auto rounded-full">Login</button>
                 </form>
                 <span className='my-2 text-center font-medium text-xl text-[#333333]'>or</span>

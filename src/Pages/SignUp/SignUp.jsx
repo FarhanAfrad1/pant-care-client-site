@@ -1,9 +1,12 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { Link } from 'react-router';
 import { AuthContext } from '../../Auth/AuthContext/AuthContext';
+import Swal from 'sweetalert2';
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const SignUp = () => {
+    const [toggle, setToggle] = useState(true);
     const { signup } = use(AuthContext);
     const handleSignUp = (e) => {
         e.preventDefault();
@@ -12,15 +15,56 @@ const SignUp = () => {
         const photourl = form.photourl.value;
         const email = form.email.value;
         const password = form.password.value;
+        if (password.length < 8) {
+            Swal.fire({
+                title: "Your Password must be at least 8 character",
+                icon: "warning",
+                draggable: true
+            });
+            return;
+        }
+        if (!/[A-Z]/.test(password)) {
+            Swal.fire({
+                title: "Your Password must have at least 1 uppercase character",
+                icon: "warning",
+                draggable: true
+            });
+            return;
+        }
+        if (!/[a-z]/.test(password)) {
+            Swal.fire({
+                title: "Your Password must have at least 1 lowercase character",
+                icon: "warning",
+                draggable: true
+            });
+            return;
+        }
+        if (!/[!@#$%^&*(),.?":{}|<>[\]\\/'`~_\-=+]/.test(password)) {
+            Swal.fire({
+                title: "Your Password must have at least 1 special character",
+                icon: "warning",
+                draggable: true
+            });
+            return;
+        }
         console.log(name, photourl, email, password)
         signup(email, password)
             .then(result => {
                 console.log(result.user)
+                Swal.fire({
+                    title: "Your signup is successful",
+                    icon: "success",
+                    draggable: true
+                });
             })
             .catch(error => {
                 console.log(error)
+                Swal.fire({
+                    title: "Oops!",
+                    icon: "error",
+                    text: error.message
+                })
             })
-
 
     }
     const handleSignInWithGoogle = () => {
@@ -41,7 +85,14 @@ const SignUp = () => {
 
                     <input type="email" className="outline-0 p-2 pl-4 rounded-full text-lg font-semibold shadow w-full bg-white border-2 border-[#4CAF50] caret-green-800 text-green-800" placeholder="Email" name='email' />
 
-                    <input type="password" className="outline-0 p-2 pl-4 rounded-full text-lg font-semibold shadow w-full bg-white border-2 border-[#4CAF50] caret-green-800 text-green-800" placeholder="Password" name='password' />
+                    <div className='w-full relative'>
+                        <input type={`${toggle ? "password" : "text"}`} className="outline-0 p-2 pl-4 rounded-full text-lg font-semibold shadow w-full bg-white border-2 border-[#4CAF50] caret-green-800 text-green-800" placeholder="Password" name='password' />
+                        <span className='absolute top-[27%] right-[20px] cursor-pointer' onClick={() => setToggle(!toggle)}>
+                            {
+                                !toggle ? <FaEye size={25} fill='#166319'></FaEye> : <FaEyeSlash size={25} fill='#166319'></FaEyeSlash>
+                            }
+                        </span>
+                    </div>
                     <button className="btn bg-[#FFC107] text-[#333333] mt-4 text-xl w-1/2 mx-auto rounded-full">Signup</button>
                 </form>
                 <span className=' text-center font-medium text-xl text-[#333333]'>or</span>
