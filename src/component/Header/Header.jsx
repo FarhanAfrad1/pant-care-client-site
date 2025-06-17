@@ -1,7 +1,22 @@
-import React from 'react';
-import { NavLink } from 'react-router';
+import React, { use } from 'react';
+import { NavLink, useNavigate } from 'react-router';
+import { AuthContext } from '../../Auth/AuthContext/AuthContext';
+import Swal from 'sweetalert2';
 
 const Header = () => {
+    const { user, logout } = use(AuthContext);
+    const navigate = useNavigate();
+    const handleLogout = () => {
+        logout()
+            .then(() => {
+                Swal.fire({
+                    title: "You are logged out",
+                    icon: "success",
+                    draggable: true
+                })
+                // navigate('/')
+            })
+    }
     const link = <>
         <li><NavLink to='/' className='text-2xl'>Home</NavLink></li>
         <li><NavLink to='/explore-gardeners' className='text-2xl text-[#38170c]'>Explore Gardeners</NavLink></li>
@@ -30,9 +45,25 @@ const Header = () => {
                 </ul>
             </div>
             <div className="navbar-end">
-                <NavLink to='/login'>
-                    <button className='bg-[#FFC107] text-[#333333] px-7 py-2 rounded-lg text-xl font-semibold cursor-pointer active:scale-95 transition-all border-2 border-[#333333]'>Login</button>
-                </NavLink>
+                {
+                    user ? <div className="dropdown dropdown-end">
+                        <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar w-14">
+                            <div className="w-full rounded-full">
+                                <img
+                                    alt="Tailwind CSS Navbar component"
+                                    src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" className='' />
+                            </div>
+                        </div>
+                        <ul
+                            tabIndex={0}
+                            className="dropdown-content rounded-box z-1 mt-3 w-40 p-2 shadow">
+                            <li className='bg-[#FFC107] text-[#333333] px-7 py-1.5 rounded-lg text-lg font-semibold cursor-pointer active:scale-95 transition-all border-2 border-[#333333]' onClick={handleLogout}><a>Logout</a></li>
+                        </ul>
+                    </div> : <NavLink to='/login'>
+                        <button className='bg-[#FFC107] text-[#333333] px-7 py-2 rounded-lg text-xl font-semibold cursor-pointer active:scale-95 transition-all border-2 border-[#333333]'>Login</button>
+                    </NavLink>
+                }
+
             </div>
         </div>
     );

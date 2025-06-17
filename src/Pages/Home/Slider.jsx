@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { FaAngleLeft, FaAngleRight } from 'react-icons/fa';
-import { Typewriter } from 'react-simple-typewriter'
+
 
 const Slider = () => {
     const [current, setCurrent] = useState(0);
@@ -26,7 +26,7 @@ const Slider = () => {
         }
         else (setCurrent(current - 1))
     }
-    console.log(eventData)
+
     return (
         <div>
             <div className='max-w-[1180px] h-[300px] md:h-[500px] flex overflow-hidden relative mx-auto rounded-2xl'>
@@ -45,17 +45,7 @@ const Slider = () => {
                             <div className='absolute w-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center p-4 z-50 '>
                                 <h2 className='text-white text-4xl font-extrabold mb-2'>{item.headline.slice(0, item.headline.length - 10)}
                                     <span className='text-green-200'>
-                                        <Typewriter
-                                            cursor
-                                            cursorBlinking
-                                            delaySpeed={1000}
-                                            deleteSpeed={80}
-                                            loop={0}
-                                            typeSpeed={125}
-                                            words={[
-                                                `${item.headline.slice(item.headline.length - 10, item.headline.length)}`
-                                            ]}
-                                        />
+                                        {`${item.headline.slice(item.headline.length - 10, item.headline.length)}`}
                                     </span>
                                 </h2>
                                 <p className='text-lg text-white mb-4 w-[80%]'>{item.body_text}</p>

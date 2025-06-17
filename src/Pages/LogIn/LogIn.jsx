@@ -1,13 +1,14 @@
 import React, { use, useState } from 'react';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../../Auth/AuthContext/AuthContext';
 import Swal from 'sweetalert2';
 
 const LogIn = () => {
     const [toggle, setToggle] = useState(true);
     const { login } = use(AuthContext);
+    const navigate = useNavigate();
     const handleLogin = (e) => {
         e.preventDefault();
         // const formObject = new FormData(form);
@@ -23,6 +24,7 @@ const LogIn = () => {
                     icon: "success",
                     draggable: true
                 });
+                navigate('/')
             })
             .catch(error => {
                 Swal.fire({
