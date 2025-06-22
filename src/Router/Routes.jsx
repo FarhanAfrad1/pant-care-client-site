@@ -9,6 +9,8 @@ import SignUp from '../Pages/SignUp/SignUp';
 import PrivateRoute from '../PrivateRoute/PrivateRoute';
 import ShareGardenTip from '../Pages/ShareGardenTip/ShareGardenTip';
 import MyTips from '../Pages/MyTips/MyTips'
+import BrowseTips from '../Pages/BrowseTips/BrowseTips';
+import TipDetails from '../Pages/TipDetails/TipDetails';
 
 const Routes = createBrowserRouter([
     {
@@ -19,7 +21,24 @@ const Routes = createBrowserRouter([
                 index: true,
                 path: '/',
                 element: <Home></Home>
-            }
+            },
+            {
+                path: '/browse-tips',
+                loader: () => fetch('http://localhost:5601/public-tips'),
+                element: <BrowseTips></BrowseTips>
+            },
+            {
+                path: '/share-a-garden-tip',
+                element: <PrivateRoute>
+                    <ShareGardenTip></ShareGardenTip>
+                </PrivateRoute>
+            },
+            {
+                path: '/my-tips',
+                element: <PrivateRoute>
+                    <MyTips></MyTips>
+                </PrivateRoute>
+            },
         ]
     },
     {
@@ -31,17 +50,11 @@ const Routes = createBrowserRouter([
         element: <SignUp></SignUp>
     },
     {
-        path: '/share-a-garden-tip',
-        element: <PrivateRoute>
-            <ShareGardenTip></ShareGardenTip>
-        </PrivateRoute>
-    },
-    {
-        path: '/my-tips',
-        element: <PrivateRoute>
-            <MyTips></MyTips>
-        </PrivateRoute>
-    },
+        path: '/tipDetails/:id',
+        loader: ({ params }) => fetch(`http://localhost:5601/tips/${params.id}`),
+        element: <TipDetails></TipDetails>
+    }
+
 ])
 
 export default Routes;

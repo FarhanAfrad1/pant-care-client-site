@@ -7,7 +7,7 @@ import Swal from 'sweetalert2';
 
 const LogIn = () => {
     const [toggle, setToggle] = useState(true);
-    const { login } = use(AuthContext);
+    const { login, googleSingin } = use(AuthContext);
     const navigate = useNavigate();
     const handleLogin = (e) => {
         e.preventDefault();
@@ -38,7 +38,23 @@ const LogIn = () => {
 
     }
     const handleSignInWithGoogle = () => {
-
+        googleSingin()
+            .then(result => {
+                console.log(result)
+                Swal.fire({
+                    title: "Your Google Singin is successful",
+                    icon: "success",
+                    draggable: true
+                });
+                navigate('/')
+            })
+            .catch(error => {
+                Swal.fire({
+                    title: "Oops!",
+                    icon: "error",
+                    text: error.message
+                })
+            })
     }
     return (
         <div className='w-screen h-screen box-content overflow-hidden relative'>

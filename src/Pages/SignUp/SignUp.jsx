@@ -7,7 +7,7 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const SignUp = () => {
     const [toggle, setToggle] = useState(true);
-    const { signup } = use(AuthContext);
+    const { signup, googleSingin } = use(AuthContext);
     const handleSignUp = (e) => {
         e.preventDefault();
         const form = e.target;
@@ -68,7 +68,21 @@ const SignUp = () => {
 
     }
     const handleSignInWithGoogle = () => {
-
+        googleSingin()
+            .then(result => {
+                Swal.fire({
+                    title: "Your Google Singin is successful",
+                    icon: "success",
+                    draggable: true
+                });
+            })
+            .catch(error => {
+                Swal.fire({
+                    title: "Oops!",
+                    icon: "error",
+                    text: error.message
+                })
+            })
     }
     return (
         <div className='w-screen h-screen box-content overflow-hidden relative'>

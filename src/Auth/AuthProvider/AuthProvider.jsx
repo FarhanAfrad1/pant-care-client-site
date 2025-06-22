@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { AuthContext } from '../AuthContext/AuthContext';
-import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
-import { auth } from '../Firebase/firebase.config';
+import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
+import { app } from '../Firebase/firebase.config';
+const googleProvider = new GoogleAuthProvider();
 
 const AuthProvider = ({ children }) => {
+    const auth = getAuth(app);
     const [user, setUser] = useState(null);
     const [loader, setLoader] = useState(true);
+
 
     const signup = (email, password) => {
         setLoader(true);
@@ -16,7 +19,12 @@ const AuthProvider = ({ children }) => {
         return signInWithEmailAndPassword(auth, email, password);
     }
     const logout = () => {
+        setLoader(true)
         return signOut(auth);
+    }
+    const googleSingin = () => {
+        setLoader(true);
+        return signInWithPopup(auth, googleProvider);
     }
 
     useEffect(() => {
@@ -25,7 +33,7 @@ const AuthProvider = ({ children }) => {
             setLoader(false);
         })
         return () => unSubscribe();
-    }, [])
+    }, [auth])
 
     const userInfo = {
         user,
@@ -33,6 +41,7 @@ const AuthProvider = ({ children }) => {
         setLoader,
         signup,
         login,
+        googleSingin,
         logout
 
 

@@ -1,0 +1,42 @@
+import React from 'react';
+import { NavLink, useLoaderData } from 'react-router';
+
+const TipDetails = () => {
+    const tipDetailedData = useLoaderData();
+    console.log(tipDetailedData)
+    const { availability, category, description, difficultyLevel, url, title } = tipDetailedData;
+    return (
+        <div className='max-w-7xl mx-auto'>
+            <div className='pt-10'>
+                <NavLink className='text-lg bg-[#FFC107] hover:opacity-85 w-36 px-5 py-2 rounded-lg active:scale-95 transition-all font-medium text-[#333333]' to='/'>back to home</NavLink>
+            </div>
+            <div className='mt-14 pb-14'>
+                <div className="flex bg-white shadow-sm">
+                    <figure className='flex-1/4'>
+                        <img
+                            src={url}
+                            alt="Album" />
+                    </figure>
+                    <div className="card-body flex-3/4">
+                        <h2 className="text-3xl font-bold text-[#333333] mb-3">{title}</h2>
+                        <div className='flex gap-3'>
+                            <p className='bg-[#E8F5E9] px-3 py-1 rounded-full '>category:{' '}<span className='text-[#4CAF50] font-bold'>{category}</span></p>
+                            <p className='bg-[#E8F5E9] px-3 py-1 rounded-full '>availability:{' '}<span className='text-[#4CAF50] font-bold'>{availability}</span></p>
+                            <p className='bg-[#E8F5E9] px-3 py-1 rounded-full '>difficultyLevel:{' '}<span className='text-[#4CAF50] font-bold'>
+                                {difficultyLevel}
+                            </span></p>
+                            <p className='bg-[#E8F5E9] px-3 py-1 rounded-full '>plant-type:{' '}<span className='text-[#4CAF50] font-bold'>{tipDetailedData['plant-type']}</span></p>
+                        </div>
+                        <hr className='mt-3 border-[#219c25] border-1' />
+                        <p className='text-[#333333] text-lg'>{description}</p>
+                        <div className="card-actions justify-end items-end">
+                            <button className="btn bg-[#FFC107] font-bold text-lg hover:opacity-85">Like</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default TipDetails;
