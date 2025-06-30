@@ -11,6 +11,7 @@ import ShareGardenTip from '../Pages/ShareGardenTip/ShareGardenTip';
 import MyTips from '../Pages/MyTips/MyTips'
 import BrowseTips from '../Pages/BrowseTips/BrowseTips';
 import TipDetails from '../Pages/TipDetails/TipDetails';
+import UpdateTip from '../Pages/MyTips/UpdateTip';
 
 const Routes = createBrowserRouter([
     {
@@ -53,7 +54,13 @@ const Routes = createBrowserRouter([
         path: '/tipDetails/:id',
         loader: ({ params }) => fetch(`http://localhost:5601/tips/${params.id}`),
         element: <TipDetails></TipDetails>
+    },
+    {
+        path: '/update/:id',
+        loader: ({ params }) => fetch(`http://localhost:5601/tips/${params.id}`),
+        element: <UpdateTip></UpdateTip>
     }
+
 
 ])
 
