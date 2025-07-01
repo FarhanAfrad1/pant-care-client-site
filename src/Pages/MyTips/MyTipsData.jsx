@@ -1,8 +1,38 @@
 import React from 'react';
 import { NavLink } from 'react-router';
+import Swal from 'sweetalert2';
 
 const MyTipsData = ({ tip }) => {
     const { title, category, url, _id } = tip;
+    const handleDelete = (id) => {
+        fetch(`http://localhost:5601/tips/${id}`, {
+            method: "DELETE"
+        })
+            .then(res => res.json())
+            .then(data => {
+                Swal.fire({
+                    title: "Are you sure?",
+                    text: "You won't be able to revert this!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Yes, delete it!"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        if (data.deletedCount > 1) {
+                            Swal.fire({
+                                title: "Deleted!",
+                                text: "Your file has been deleted.",
+                                icon: "success"
+                            });
+                        }
+                    }
+                })
+
+            })
+
+    }
     return (
         <tr>
             <td>
@@ -29,9 +59,7 @@ const MyTipsData = ({ tip }) => {
                 </NavLink>
             </th>
             <th>
-                <NavLink to={`/tipDetails/${_id}`}>
-                    <button className="btn btn-ghost text-lg btn-xs bg-[#deda9b] hover:opacity-85">delete</button>
-                </NavLink>
+                <button onClick={() => handleDelete(_id)} className="btn btn-ghost text-lg btn-xs bg-[#deda9b] hover:opacity-85">delete</button>
             </th>
         </tr>
     );

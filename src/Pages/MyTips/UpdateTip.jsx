@@ -32,6 +32,7 @@ const UpdateTip = () => {
                 }
             })
     }
+
     return (
         <div className='min-h-screen'>
             <div className='py-10 ml-49'>
