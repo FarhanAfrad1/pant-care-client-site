@@ -12,6 +12,7 @@ import MyTips from '../Pages/MyTips/MyTips'
 import BrowseTips from '../Pages/BrowseTips/BrowseTips';
 import TipDetails from '../Pages/TipDetails/TipDetails';
 import UpdateTip from '../Pages/MyTips/UpdateTip';
+import ExploreGardeners from '../Pages/ExploreGardeners/ExploreGardeners';
 
 const Routes = createBrowserRouter([
     {
@@ -22,6 +23,10 @@ const Routes = createBrowserRouter([
                 index: true,
                 path: '/',
                 element: <Home></Home>
+            },
+            {
+                path: '/explore-gardeners',
+                element: <ExploreGardeners></ExploreGardeners>
             },
             {
                 path: '/browse-tips',
