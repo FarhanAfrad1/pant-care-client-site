@@ -1,10 +1,33 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink, useLoaderData } from 'react-router';
+import Swal from 'sweetalert2';
 
 const TipDetails = () => {
     const tipDetailedData = useLoaderData();
-    console.log(tipDetailedData)
-    const { availability, category, description, difficultyLevel, url, title } = tipDetailedData;
+    console.log(tipDetailedData);
+    const { availability, category, description, difficultyLevel, url, title, _id } = tipDetailedData;
+    const handleLike = (id) => {
+        const liked = 'liked';
+        fetch(`http://localhost:5601/tips/updatelike/${id}`, {
+            method: "PATCH",
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ liked })
+        })
+            .then(res => res.json())
+            .then(result => {
+                console.log(result.modifiedCount);
+                if (result.modifiedCount) {
+                    Swal.fire({
+                        title: "Your Liked this garden tip",
+                        icon: "success",
+                        draggable: true
+                    })
+
+                }
+            })
+    }
     return (
         <div className='max-w-7xl mx-auto'>
             <div className='pt-10'>
@@ -30,7 +53,7 @@ const TipDetails = () => {
                         <hr className='mt-3 border-[#219c25] border-1' />
                         <p className='text-[#333333] text-lg'>{description}</p>
                         <div className="card-actions justify-end items-end">
-                            <button className="btn bg-[#FFC107] font-bold text-lg hover:opacity-85">Like</button>
+                            <button onClick={() => handleLike(_id)} className={`btn bg-[#FFC107] font-bold text-lg hover:opacity-85`}>Like</button>
                         </div>
                     </div>
                 </div>

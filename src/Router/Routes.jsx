@@ -22,6 +22,7 @@ const Routes = createBrowserRouter([
             {
                 index: true,
                 path: '/',
+                loader: () => fetch('http://localhost:5601/trendingtips'),
                 element: <Home></Home>
             },
             {

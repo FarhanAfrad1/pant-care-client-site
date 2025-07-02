@@ -1,14 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import Slider from './Slider';
 import ProfileCard from './ProfileCard';
+import GardenrsCard from '../ExploreGardeners/GardenrsCard';
+import { useLoaderData } from 'react-router';
+import TrendingTipCard from './TrendingTipCard';
 
 const Home = () => {
     const [activeProfile, setActiveProfile] = useState([]);
+    const trendingTips = useLoaderData();
     useEffect(() => {
         fetch('http://localhost:5601/profiles')
             .then(res => res.json())
-            .then(data => setActiveProfile(data))
-    })
+            .then(data => setActiveProfile(data));
+        // fetch('http://localhost:5601/trendingtips')
+        //     .then(res => res.json())
+        //     .then(data => setTrending(data))
+    }, [])
     return (
         <div>
             <header className='mt-12'>
@@ -32,6 +39,11 @@ const Home = () => {
                         <h2 className='mb-2 text-3xl font-medium text-[#333333]'>Top Trending Tips: What's Growing Now?</h2>
                         <hr />
                         <p className='text-lg text-[#333333] mt-5 font-lora'>Curious about the hottest topics and most sought-after advice in our gardening community? This is where you'll find them! Our "Top Trending Tips" section showcases the most popular and highly-liked gardening insights shared by your fellow enthusiasts. Discover clever hacks, essential plant care secrets, and innovative techniques that are currently captivating gardeners like you. Stay ahead of the curve and get inspired by the knowledge that's truly blossoming in our hub!</p>
+                    </div>
+                    <div className='grid grid-cols-2 gap-5'>
+                        {
+                            trendingTips.map(tip => <TrendingTipCard key={tip._id} tip={tip}></TrendingTipCard>)
+                        }
                     </div>
                 </div>
 
