@@ -48,18 +48,18 @@ const MyTipsData = ({ tip }) => {
                 </div>
             </td>
             <td>
-                <span className='text-xl font-semibold text-[#333333]'>{title}</span>
+                <span className='text-xl font-semibold text-text-default'>{title}</span>
             </td>
             <td>
-                <span className='text-xl font-semibold text-[#333333]'>{category}</span>
+                <span className='text-xl font-semibold text-text-default'>{category}</span>
             </td>
             <th>
                 <NavLink to={`/update/${_id}`}>
-                    <button className="btn btn-ghost text-lg btn-xs bg-[#9bde9e] hover:opacity-85">update</button>
+                    <button className="btn btn-ghost text-lg btn-xs bg-green-700 hover:opacity-85">update</button>
                 </NavLink>
             </th>
             <th>
-                <button onClick={() => handleDelete(_id)} className="btn btn-ghost text-lg btn-xs bg-[#deda9b] hover:opacity-85">delete</button>
+                <button onClick={() => handleDelete(_id)} className="btn text-lg btn-xs bg-red-700 hover:opacity-85">delete</button>
             </th>
         </tr>
     );

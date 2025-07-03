@@ -34,26 +34,26 @@ const TipDetails = () => {
                 <NavLink className='text-lg bg-[#FFC107] hover:opacity-85 w-36 px-5 py-2 rounded-lg active:scale-95 transition-all font-medium text-[#333333]' to='/'>back to home</NavLink>
             </div>
             <div className='mt-14 pb-14'>
-                <div className="flex bg-white shadow-sm">
+                <div className="flex bg-page-bg shadow-sm border-2 border-green-700">
                     <figure className='flex-1/4'>
                         <img
                             src={url}
                             alt="Album" />
                     </figure>
                     <div className="card-body flex-3/4">
-                        <h2 className="text-3xl font-bold text-[#333333] mb-3">{title}</h2>
+                        <h2 className="text-3xl font-bold text-text-default mb-3">{title}</h2>
                         <div className='flex gap-3'>
-                            <p className='bg-[#E8F5E9] px-3 py-1 rounded-full '>category:{' '}<span className='text-[#4CAF50] font-bold'>{category}</span></p>
-                            <p className='bg-[#E8F5E9] px-3 py-1 rounded-full '>availability:{' '}<span className='text-[#4CAF50] font-bold'>{availability}</span></p>
-                            <p className='bg-[#E8F5E9] px-3 py-1 rounded-full '>difficultyLevel:{' '}<span className='text-[#4CAF50] font-bold'>
+                            <p className='bg-page-bg border-1 px-3 py-1 rounded-full '>category:{' '}<span className='text-[#4CAF50] font-bold'>{category}</span></p>
+                            <p className='bg-page-bg border-1 px-3 py-1 rounded-full '>availability:{' '}<span className='text-[#4CAF50] font-bold'>{availability}</span></p>
+                            <p className='bg-page-bg border-1 px-3 py-1 rounded-full '>difficultyLevel:{' '}<span className='text-[#4CAF50] font-bold'>
                                 {difficultyLevel}
                             </span></p>
-                            <p className='bg-[#E8F5E9] px-3 py-1 rounded-full '>plant-type:{' '}<span className='text-[#4CAF50] font-bold'>{tipDetailedData['plant-type']}</span></p>
+                            <p className='bg-page-bg border-1 px-3 py-1 rounded-full '>plant-type:{' '}<span className='text-[#4CAF50] font-bold'>{tipDetailedData['plant-type']}</span></p>
                         </div>
                         <hr className='mt-3 border-[#219c25] border-1' />
-                        <p className='text-[#333333] text-lg'>{description}</p>
+                        <p className='text-text-default text-lg'>{description}</p>
                         <div className="card-actions justify-end items-end">
-                            <button onClick={() => handleLike(_id)} className={`btn bg-[#FFC107] font-bold text-lg hover:opacity-85`}>Like</button>
+                            <button onClick={() => handleLike(_id)} className='btn bg-[#FFC107] font-bold text-lg hover:opacity-85 text-[#333333]'>Like</button>
                         </div>
                     </div>
                 </div>

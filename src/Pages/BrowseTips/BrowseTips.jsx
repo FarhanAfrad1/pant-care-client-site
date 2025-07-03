@@ -25,7 +25,7 @@ const BrowseTips = () => {
                 <input type="submit" value="Filter" className='btn border-[#00d491] ml-2 text-lg' />
             </form>
             <div className="overflow-x-auto">
-                <table className="table bg-white">
+                <table className="table bg-component-bg">
                     {/* head */}
                     <thead>
                         <tr className='text-lg'>

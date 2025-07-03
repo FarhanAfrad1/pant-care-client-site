@@ -4,14 +4,14 @@ const ProfileCard = ({ profile }) => {
     const { name, status, image, totalSharedTips, location,
         primaryInterest } = profile;
     return (
-        <div className='bg-[#E8F5E9]  border-[#b1ffb7]  rounded-4xl shadow-xl/30 hover:scale-105 transition-all duration-500'>
+        <div className='bg-component-bg  border-border-default  rounded-4xl shadow-xl/30 hover:scale-105 transition-all duration-500'>
             <div className=' border-[#2e4b6616] border-4 rounded-[25px]'>
                 <div className='flex items-center px-4 pt-4 gap-2 mb-3'>
                     <img src={image} alt="" className='w-24 h-24 rounded-full' />
                     <div className='w-full pb-3 border-b-3 border-[#bfb2a3]'>
                         <p className='font-semibold text-sm'>Featured Gardener</p>
                         <h2 className='font-bold text-2xl'>{name}</h2>
-                        <p>Status: <span className='text-[#44b300] font-semibold'>{status}</span></p>
+                        <p>Status: <span className='text-[#44b300]  font-semibold'>{status}</span></p>
 
                     </div>
                 </div>

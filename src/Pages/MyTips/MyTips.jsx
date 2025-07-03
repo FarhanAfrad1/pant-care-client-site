@@ -14,7 +14,7 @@ const MyTips = () => {
     return (
         <div className='max-w-7xl mx-auto mt-12 min-h-screen'>
             <div className="overflow-x-auto">
-                <table className="table bg-white">
+                <table className="table bg-page-bg">
                     {/* head */}
                     <thead>
                         <tr className='text-lg'>

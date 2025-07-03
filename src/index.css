@@ -1,9 +1,52 @@
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
 @import "tailwindcss";
 @plugin "daisyui";
+@tailwind utilities;
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Define CSS Variables for Light Mode Defaults 
+  These are the colors that will apply by default when no 'dark' class is present.
+*/
+:root {
+  /* Backgrounds & Surfaces */
+  --color-page-bg: #F5F5DC;             /* Creamy White - general page background */
+  --color-component-bg: #E8F5E9;        /* Light Mint Green - for header, 
+  
+
+
+  /* Text Colors */
+  --color-text-default: #333333;        /* Dark Charcoal - main text */
+  --color-text-highlight: #44b300;      /* Vibrant Green - secondary text, some inputs */
+  --color-text-navbar-link: #38170c;    /* Rich Brown Text - specific navbar links */
+  --color-text-white-fixed: #FFFFFF;    /* For elements that are always white */
+
+}
+
+/*
+  Dark Mode Overrides
+  These values will override the ':root' values when the 'dark' class is present on the <html> element.
+*/
+.dark {
+  /* Backgrounds & Surfaces */
+  --color-page-bg: #1A1A1A;             /* Darker base page background */
+  --color-component-bg: #2E4053;        /* Dark Blue-Green/Slate - for header, cards, etc. */
+          
+
+
+  /* Text Colors */
+  --color-text-default: #E0E0E0;         /* Light Gray - main text */
+  --color-text-highlight: #90EE90;       /* Pale Green - secondary text, inputs */
+  --color-text-navbar-link: #B0C4DE;     /* Lighter Blue-Gray for navbar links */
+  --color-text-white-fixed: #FFFFFF;     /* Stays white */
+
+
+
+}
+
 body{
     font-family: "Lora", serif;
-    background-color: #f0f0f0;
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out
+    /* background-color: #f0f0f0; */
 }
 ul .active{
     border-bottom: 3px solid green;

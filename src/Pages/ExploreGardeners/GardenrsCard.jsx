@@ -6,7 +6,7 @@ const GardenrsCard = ({ profile }) => {
 
     } = profile;
     return (
-        <div className='bg-[#E8F5E9]  border-[#b1ffb7]  rounded-4xl shadow-xl/30 hover:scale-105 transition-all duration-500 h-fit'>
+        <div className='bg-component-bg  border-[#b1ffb7]  rounded-4xl shadow-xl/30 hover:scale-105 transition-all duration-500 h-fit'>
             <div className=' border-[#2e4b6616] border-4 rounded-[25px]'>
                 <div className='flex items-center px-4 pt-4 gap-2 mb-3'>
                     <img src={image} alt="" className='w-24 h-24 rounded-full' />

@@ -18,14 +18,14 @@ const DataInRow = ({ tip }) => {
                 </div>
             </td>
             <td>
-                <span className='text-xl font-semibold text-[#333333]'>{title}</span>
+                <span className='text-xl font-semibold text-default'>{title}</span>
             </td>
             <td>
-                <span className='text-xl font-semibold text-[#333333]'>{category}</span>
+                <span className='text-xl font-semibold text-default'>{category}</span>
             </td>
             <th>
                 <NavLink to={`/tipDetails/${_id}`}>
-                    <button className="btn btn-ghost text-lg btn-xs bg-[#FFC107] hover:opacity-85">see more</button>
+                    <button className="btn btn-ghost text-lg btn-xs bg-[#FFC107] hover:opacity-85 text-[#333333]">see more</button>
                 </NavLink>
             </th>
         </tr>

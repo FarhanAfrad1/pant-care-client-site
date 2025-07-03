@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from 'react-router';
 import { AuthContext } from '../../Auth/AuthContext/AuthContext';
 import Swal from 'sweetalert2';
 import Loading from '../../Utility/Loading/Loading';
+import { FaMoon, FaSun } from 'react-icons/fa';
 
 const Header = () => {
     const { user, logout, loader } = useContext(AuthContext);
@@ -11,7 +12,22 @@ const Header = () => {
         setUserPhoto(user?.photoURL);
     }, [user])
 
-    const navigate = useNavigate();
+    const [theme, setTheme] = useState(() => {
+        const savedTheme = localStorage.getItem('theme');
+        // Read from data-theme if present, else localStorage, else 'light'
+        const initialTheme = document.documentElement.getAttribute('data-theme') || savedTheme || 'light';
+        return initialTheme;
+    })
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+    }, [theme]); // Re-run whenever 'theme' state changes
+    const handleThemeToggle = () => {
+        setTheme(prevTheme => (prevTheme === 'dark' ? 'light' : 'dark'));
+        console.log(theme);
+    };
+
+    // const navigate = useNavigate();
     const handleLogout = () => {
         logout()
             .then(() => {
@@ -25,14 +41,14 @@ const Header = () => {
     }
     const link = <>
         <li><NavLink to='/' className='text-2xl'>Home</NavLink></li>
-        <li><NavLink to='/explore-gardeners' className='text-2xl text-[#38170c]'>Explore Gardeners</NavLink></li>
-        <li><NavLink to='/browse-tips' className='text-2xl text-[#38170c]'>Browse Tips</NavLink></li>
-        <li><NavLink to='/share-a-garden-tip' className='text-2xl text-[#38170c]'>Share a Garden Tip</NavLink></li>
-        <li><NavLink to='/my-tips' className='text-2xl text-[#38170c]'>My Tips</NavLink></li>
+        <li><NavLink to='/explore-gardeners' className='text-2xl text-text-navbar-link'>Explore Gardeners</NavLink></li>
+        <li><NavLink to='/browse-tips' className='text-2xl text-text-navbar-link'>Browse Tips</NavLink></li>
+        <li><NavLink to='/share-a-garden-tip' className='text-2xl text-text-navbar-link'>Share a Garden Tip</NavLink></li>
+        <li><NavLink to='/my-tips' className='text-2xl text-text-navbar-link'>My Tips</NavLink></li>
     </>
 
     return (
-        <div className="navbar bg-[#E8F5E9] shadow-sm">
+        <div className="navbar bg-component-bg shadow-sm border-b-[#219c25] border-b-2">
             <div className="navbar-start">
                 <div className="dropdown">
                     <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -52,6 +68,13 @@ const Header = () => {
                 </ul>
             </div>
             <div className="navbar-end">
+                <button
+                    onClick={handleThemeToggle}
+                    className="btn btn-ghost btn-circle text-text-default hover:bg-light-bg-primary dark:hover:bg-dark-component-bg mr-2 transition-colors duration-300"
+                    aria-label="Toggle dark mode"
+                >
+                    {theme === 'dark' ? <FaSun size={24} /> : <FaMoon size={24} />}
+                </button>
                 {
                     (user && !loader) ?
                         <div className="dropdown dropdown-end">
@@ -71,13 +94,13 @@ const Header = () => {
                             <ul
                                 tabIndex={0}
                                 className="dropdown-content rounded-box z-1 mt-3 w-40 p-2 shadow">
-                                <li className='bg-[#FFC107] text-[#333333] px-7 py-1.5 rounded-lg text-lg font-semibold cursor-pointer active:scale-95 transition-all border-2 border-[#333333]' onClick={handleLogout}><a>Logout</a></li>
+                                <li className='bg-button-main-bg text-text-default px-7 py-1.5 rounded-lg text-lg font-semibold cursor-pointer active:scale-95 transition-all border-2 border-text-default' onClick={handleLogout}><a>Logout</a></li>
                             </ul>
                         </div>
 
 
                         : <NavLink to='/login'>
-                            <button className='bg-[#FFC107] text-[#333333] px-7 py-2 rounded-lg text-xl font-semibold cursor-pointer active:scale-95 transition-all border-2 border-[#333333]'>Login</button>
+                            <button className='bg-button-main-bg text-text-default px-7 py-2 rounded-lg text-xl font-semibold cursor-pointer active:scale-95 transition-all border-2 border-text-default'>Login</button>
                         </NavLink>
                 }
 
