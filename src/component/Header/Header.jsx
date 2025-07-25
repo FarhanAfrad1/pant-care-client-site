@@ -60,7 +60,7 @@ const Header = () => {
                         {link}
                     </ul>
                 </div>
-                <img src="./logo.png" alt="" className='w-52' />
+                <img src="/logo.png" alt="" className='w-52' />
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1">

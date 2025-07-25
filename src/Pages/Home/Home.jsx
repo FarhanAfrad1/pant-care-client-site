@@ -6,6 +6,7 @@ import { useLoaderData } from 'react-router';
 import TrendingTipCard from './TrendingTipCard';
 import WhyGardening from '../../component/WhyGardening/WhyGardening';
 import { Fade, Slide } from 'react-awesome-reveal';
+import GardeningResources from '../../component/GardeningResources/GardeningResources';
 
 const Home = () => {
     const [activeProfile, setActiveProfile] = useState([]);
@@ -55,6 +56,9 @@ const Home = () => {
                 </div>
                 <div>
                     <WhyGardening></WhyGardening>
+                </div>
+                <div className='mt-20'>
+                    <GardeningResources></GardeningResources>
                 </div>
 
             </main>
