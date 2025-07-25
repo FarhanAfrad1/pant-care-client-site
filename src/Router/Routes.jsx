@@ -24,7 +24,7 @@ const Routes = createBrowserRouter([
             {
                 index: true,
                 path: '/',
-                loader: () => fetch('http://localhost:5601/trendingtips'),
+                loader: () => fetch('https://plant-care-server-sable.vercel.app/trendingtips'),
                 element: <Home></Home>
             },
             {
@@ -33,7 +33,7 @@ const Routes = createBrowserRouter([
             },
             {
                 path: '/browse-tips',
-                loader: () => fetch('http://localhost:5601/public-tips'),
+                loader: () => fetch('https://plant-care-server-sable.vercel.app/public-tips'),
                 element: <BrowseTips></BrowseTips>
             },
             {
@@ -60,7 +60,7 @@ const Routes = createBrowserRouter([
     },
     {
         path: '/tipDetails/:id',
-        loader: ({ params }) => fetch(`http://localhost:5601/tips/${params.id}`),
+        loader: ({ params }) => fetch(`https://plant-care-server-sable.vercel.app/tips/${params.id}`),
         element: <PrivateRoute>
 
             <TipDetails></TipDetails>
@@ -68,7 +68,7 @@ const Routes = createBrowserRouter([
     },
     {
         path: '/update/:id',
-        loader: ({ params }) => fetch(`http://localhost:5601/tips/${params.id}`),
+        loader: ({ params }) => fetch(`https://plant-care-server-sable.vercel.app/tips/${params.id}`),
         element: <PrivateRoute>
 
             <UpdateTip></UpdateTip>

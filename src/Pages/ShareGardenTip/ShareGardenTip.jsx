@@ -13,7 +13,7 @@ const ShareGardenTip = () => {
         formData.email = user?.email;
         formData.totalLiked = 0;
         console.log(formData);
-        fetch("http://localhost:5601/tips", {
+        fetch("https://plant-care-server-sable.vercel.app/tips", {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json'

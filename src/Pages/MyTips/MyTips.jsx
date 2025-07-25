@@ -7,7 +7,7 @@ const MyTips = () => {
     console.log(user.email)
     const [myPostedTips, setMyPostedTips] = useState([]);
     useEffect(() => {
-        fetch(`http://localhost:5601/tips?email=${user.email}`).then(res => res.json()).then(data => setMyPostedTips(data))
+        fetch(`https://plant-care-server-sable.vercel.app/tips?email=${user.email}`).then(res => res.json()).then(data => setMyPostedTips(data))
     }, [user])
     console.log(myPostedTips)
 

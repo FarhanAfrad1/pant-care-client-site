@@ -12,10 +12,10 @@ const Home = () => {
     const [activeProfile, setActiveProfile] = useState([]);
     const trendingTips = useLoaderData();
     useEffect(() => {
-        fetch('http://localhost:5601/profiles')
+        fetch('https://plant-care-server-sable.vercel.app/profiles')
             .then(res => res.json())
             .then(data => setActiveProfile(data));
-        // fetch('http://localhost:5601/trendingtips')
+        // fetch('https://plant-care-server-sable.vercel.app/trendingtips')
         //     .then(res => res.json())
         //     .then(data => setTrending(data))
     }, [])

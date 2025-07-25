@@ -8,7 +8,7 @@ const Slider = () => {
 
 
     useEffect(() => {
-        fetch('http://localhost:5601/event')
+        fetch('https://plant-care-server-sable.vercel.app/event')
             .then(res => res.json())
             .then(data => {
                 setEnventData(data);

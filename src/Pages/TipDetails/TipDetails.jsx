@@ -8,7 +8,7 @@ const TipDetails = () => {
     const { availability, category, description, difficultyLevel, url, title, _id } = tipDetailedData;
     const handleLike = (id) => {
         const liked = 'liked';
-        fetch(`http://localhost:5601/tips/updatelike/${id}`, {
+        fetch(`https://plant-care-server-sable.vercel.app/tips/updatelike/${id}`, {
             method: "PATCH",
             headers: {
                 'Content-Type': 'application/json'

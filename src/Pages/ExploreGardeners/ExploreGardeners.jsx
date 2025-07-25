@@ -6,7 +6,7 @@ import { Fade } from 'react-awesome-reveal';
 const ExploreGardeners = () => {
     const [allGardeners, setAllGardeners] = useState([]);
     useEffect(() => {
-        fetch(`http://localhost:5601/profiles?gardeners=${"all"}`)
+        fetch(`https://plant-care-server-sable.vercel.app/profiles?gardeners=${"all"}`)
             .then(res => res.json())
             .then(result => setAllGardeners(result));
     }, [])

@@ -5,7 +5,7 @@ import Swal from 'sweetalert2';
 const MyTipsData = ({ tip }) => {
     const { title, category, url, _id } = tip;
     const handleDelete = (id) => {
-        fetch(`http://localhost:5601/tips/${id}`, {
+        fetch(`https://plant-care-server-sable.vercel.app/tips/${id}`, {
             method: "DELETE"
         })
             .then(res => res.json())

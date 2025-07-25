@@ -14,7 +14,7 @@ const UpdateTip = () => {
 
         const formData = new FormData(form);
         const updatedTip = Object.fromEntries(formData.entries());
-        fetch(`http://localhost:5601/tips/${_id}`, {
+        fetch(`https://plant-care-server-sable.vercel.app/tips/${_id}`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json"
