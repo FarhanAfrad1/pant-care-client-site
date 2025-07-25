@@ -25,7 +25,7 @@ const ProfileCard = ({ profile }) => {
                     </div>
                     <div className='relative pt-2'>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" className='rounded-b-[24px]'><path fill="#a6744f" fillOpacity="1" d="M0,128L48,117.3C96,107,192,85,288,90.7C384,96,480,128,576,149.3C672,171,768,181,864,165.3C960,149,1056,107,1152,112C1248,117,1344,171,1392,197.3L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
-                        <img src="./small_tree.png" alt="" className='w-24 h-24 absolute -top-6 right-13 md:right-24 md:-top-3 lg:-top-6 lg:right-13' />
+                        <img src="/small_tree.png" alt="" className='w-24 h-24 absolute -top-6 right-13 md:right-24 md:-top-3 lg:-top-6 lg:right-13' />
                         <div className='absolute top-12 right-14 md:top-16 md:right-26 lg:top-12 lg:right-14 text-center'>
                             <p className='text-white border-b-1 border-white'>Shared Tips</p>
                             <span className='text-white'>{totalSharedTips}{" Tips"}</span>

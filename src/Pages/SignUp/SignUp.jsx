@@ -93,7 +93,7 @@ const SignUp = () => {
     return (
         <div className='w-screen h-screen box-content overflow-hidden relative'>
             <div className='w-full h-full'>
-                <img src="./auth.png" alt="" className='h-full w-full' />
+                <img src="/auth.png" alt="" className='h-full w-full' />
             </div>
             <h2 className='absolute top-[8%] left-[13%] text-4xl font-bold text-[#333333]'>Gardening<br></br>Community Signup</h2>
             <div className="flex flex-col items-center absolute top-[22%] w-2/3 md:w-1/3 left-[13%]">
