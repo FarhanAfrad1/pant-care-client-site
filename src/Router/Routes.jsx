@@ -13,11 +13,13 @@ import BrowseTips from '../Pages/BrowseTips/BrowseTips';
 import TipDetails from '../Pages/TipDetails/TipDetails';
 import UpdateTip from '../Pages/MyTips/UpdateTip';
 import ExploreGardeners from '../Pages/ExploreGardeners/ExploreGardeners';
+import ErrorPage from '../ErrorPage/ErrorPage';
 
 const Routes = createBrowserRouter([
     {
         path: '/',
         element: <Layout></Layout>,
+        errorElement: <ErrorPage></ErrorPage>,
         children: [
             {
                 index: true,

@@ -4,6 +4,8 @@ import ProfileCard from './ProfileCard';
 import GardenrsCard from '../ExploreGardeners/GardenrsCard';
 import { useLoaderData } from 'react-router';
 import TrendingTipCard from './TrendingTipCard';
+import WhyGardening from '../../component/WhyGardening/WhyGardening';
+import { Fade, Slide } from 'react-awesome-reveal';
 
 const Home = () => {
     const [activeProfile, setActiveProfile] = useState([]);
@@ -29,9 +31,11 @@ const Home = () => {
                         <p className='text-lg text-text-default mt-5 font-lora'>Dive into the heart of our community and discover the passionate individuals who are truly making our garden grow! Our "Featured Gardeners" are active and inspiring members who generously share their knowledge, innovative techniques, and love for all things green. From urban balcony experts to composting champions, each profile offers a glimpse into their unique gardening journey and valuable contributions. Get inspired, learn from their experiences, and connect with fellow enthusiasts who are cultivating a greener world, one tip at a time</p>
                     </div>
                     <div className='grid grid-cols-3 gap-5'>
-                        {
-                            activeProfile.map(profile => <ProfileCard key={profile._id} profile={profile}></ProfileCard>)
-                        }
+                        <Fade cascade damping={0.15} triggerOnce>
+                            {activeProfile.map((profile) => (
+                                <ProfileCard key={profile._id} profile={profile} />
+                            ))}
+                        </Fade>
                     </div>
                 </div>
                 <div className='mt-20'>
@@ -41,10 +45,16 @@ const Home = () => {
                         <p className='text-lg text-text-default mt-5 font-lora'>Curious about the hottest topics and most sought-after advice in our gardening community? This is where you'll find them! Our "Top Trending Tips" section showcases the most popular and highly-liked gardening insights shared by your fellow enthusiasts. Discover clever hacks, essential plant care secrets, and innovative techniques that are currently captivating gardeners like you. Stay ahead of the curve and get inspired by the knowledge that's truly blossoming in our hub!</p>
                     </div>
                     <div className='grid grid-cols-2 gap-5'>
-                        {
-                            trendingTips.map(tip => <TrendingTipCard key={tip._id} tip={tip}></TrendingTipCard>)
-                        }
+                        <Slide direction="up" cascade damping={0.15} triggerOnce>
+                            {trendingTips.map((tip) => (
+                                <TrendingTipCard key={tip._id} tip={tip} />
+                            ))}
+                        </Slide>
+
                     </div>
+                </div>
+                <div>
+                    <WhyGardening></WhyGardening>
                 </div>
 
             </main>

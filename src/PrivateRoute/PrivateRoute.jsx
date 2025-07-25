@@ -1,16 +1,23 @@
-import React, { use } from 'react';
+import React, { useContext } from 'react';
+
+import { Navigate, useLocation } from 'react-router';
 import { AuthContext } from '../Auth/AuthContext/AuthContext';
-import { Navigate } from 'react-router';
+
 
 const PrivateRoute = ({ children }) => {
-    const { user, loader } = use(AuthContext);
-    if (loader) {
-        return <p>Loading</p>
+    const { loading, user } = useContext(AuthContext)
+    const location = useLocation();
+    console.log(location)
+    console.log(loading, user)
+    if (loading) {
+        return <div className='h-screen w-screen flex justify-center items-center'>
+            <span className="loading loading-bars loading-xl"></span>
+        </div>
     }
-    if (!loader && user) {
-        return children
+    if (user) {
+        return children;
     }
-    return <Navigate to='/login'></Navigate>
+    return <Navigate to='/login' state={location.pathname}></Navigate>
 };
 
 export default PrivateRoute;
