@@ -40,7 +40,7 @@ const GardeningResources = () => {
                 <div className="md:w-1/2 flex flex-col gap-6">
                     {resources.map((item, index) => (
                         <Fade direction="right" delay={index * 100} triggerOnce key={index}>
-                            <div className="bg-white rounded-xl p-6 shadow hover:shadow-lg transition text-center md:text-left">
+                            <div className="rounded-xl p-6 shadow hover:shadow-lg transition text-center md:text-left bg-component-bg border-[#219c25] border-2">
                                 <div className="text-4xl mb-3">{item.icon}</div>
                                 <h3 className="text-xl font-semibold text-green-700 mb-2">{item.title}</h3>
                                 <p className="text-gray-600">{item.description}</p>

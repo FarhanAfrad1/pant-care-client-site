@@ -61,12 +61,18 @@ const Routes = createBrowserRouter([
     {
         path: '/tipDetails/:id',
         loader: ({ params }) => fetch(`http://localhost:5601/tips/${params.id}`),
-        element: <TipDetails></TipDetails>
+        element: <PrivateRoute>
+
+            <TipDetails></TipDetails>
+        </PrivateRoute>
     },
     {
         path: '/update/:id',
         loader: ({ params }) => fetch(`http://localhost:5601/tips/${params.id}`),
-        element: <UpdateTip></UpdateTip>
+        element: <PrivateRoute>
+
+            <UpdateTip></UpdateTip>
+        </PrivateRoute>
     }
 
 

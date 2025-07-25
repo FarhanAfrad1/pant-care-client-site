@@ -31,7 +31,7 @@ const Home = () => {
                         <hr />
                         <p className='text-lg text-text-default mt-5 font-lora'>Dive into the heart of our community and discover the passionate individuals who are truly making our garden grow! Our "Featured Gardeners" are active and inspiring members who generously share their knowledge, innovative techniques, and love for all things green. From urban balcony experts to composting champions, each profile offers a glimpse into their unique gardening journey and valuable contributions. Get inspired, learn from their experiences, and connect with fellow enthusiasts who are cultivating a greener world, one tip at a time</p>
                     </div>
-                    <div className='grid grid-cols-3 gap-5'>
+                    <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5'>
                         <Fade cascade damping={0.15} triggerOnce>
                             {activeProfile.map((profile) => (
                                 <ProfileCard key={profile._id} profile={profile} />
@@ -45,7 +45,7 @@ const Home = () => {
                         <hr />
                         <p className='text-lg text-text-default mt-5 font-lora'>Curious about the hottest topics and most sought-after advice in our gardening community? This is where you'll find them! Our "Top Trending Tips" section showcases the most popular and highly-liked gardening insights shared by your fellow enthusiasts. Discover clever hacks, essential plant care secrets, and innovative techniques that are currently captivating gardeners like you. Stay ahead of the curve and get inspired by the knowledge that's truly blossoming in our hub!</p>
                     </div>
-                    <div className='grid grid-cols-2 gap-5'>
+                    <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5'>
                         <Slide direction="up" cascade damping={0.15} triggerOnce>
                             {trendingTips.map((tip) => (
                                 <TrendingTipCard key={tip._id} tip={tip} />

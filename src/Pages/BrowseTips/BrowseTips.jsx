@@ -29,9 +29,9 @@ const BrowseTips = () => {
                     {/* head */}
                     <thead>
                         <tr className='text-lg'>
-                            <th>visualization</th>
-                            <th>title</th>
-                            <th>category</th>
+                            <th className='hidden lg:flex'>visualization</th>
+                            <th className='text-sm lg:text-lg'>title</th>
+                            <th className='text-sm lg:text-lg'>category</th>
                             <th></th>
                         </tr>
                     </thead>

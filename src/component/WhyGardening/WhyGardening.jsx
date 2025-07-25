@@ -25,27 +25,27 @@ const WhyGardening = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-                <div className="bg-white rounded-lg p-6 shadow hover:shadow-lg transition">
+                <div className="bg-component-bg rounded-lg p-6 shadow hover:shadow-lg transition border-[#2e4b6616] border-2">
                     <h3 className="text-xl font-semibold text-green-600 mb-2">
                         🌱 Health & Wellness
                     </h3>
-                    <p className="text-gray-600">
+                    <p className="text-text-default">
                         Gardening reduces stress, improves mood, and encourages physical activity.
                     </p>
                 </div>
-                <div className="bg-white rounded-lg p-6 shadow hover:shadow-lg transition">
+                <div className="bg-component-bg rounded-lg p-6 shadow hover:shadow-lg transition border-[#2e4b6616] border-2">
                     <h3 className="text-xl font-semibold text-green-600 mb-2">
                         🌍 Eco-Friendly Living
                     </h3>
-                    <p className="text-gray-600">
+                    <p className="text-text-default">
                         Growing your own plants helps reduce carbon footprints and supports biodiversity.
                     </p>
                 </div>
-                <div className="bg-white rounded-lg p-6 shadow hover:shadow-lg transition">
+                <div className="bg-component-bg rounded-lg p-6 shadow hover:shadow-lg transition border-[#2e4b6616] border-2">
                     <h3 className="text-xl font-semibold text-green-600 mb-2">
                         🤝 Community Bonding
                     </h3>
-                    <p className="text-gray-600">
+                    <p className="text-text-default">
                         Sharing knowledge and plants builds stronger, greener communities.
                     </p>
                 </div>

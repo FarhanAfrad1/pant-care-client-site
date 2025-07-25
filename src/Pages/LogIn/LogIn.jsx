@@ -1,7 +1,7 @@
 import React, { use, useState } from 'react';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../../Auth/AuthContext/AuthContext';
 import Swal from 'sweetalert2';
 
@@ -9,6 +9,8 @@ const LogIn = () => {
     const [toggle, setToggle] = useState(true);
     const { login, googleSingin } = use(AuthContext);
     const navigate = useNavigate();
+    const location = useLocation();
+    const from = location.state || '/';
     const handleLogin = (e) => {
         e.preventDefault();
         // const formObject = new FormData(form);
@@ -24,7 +26,7 @@ const LogIn = () => {
                     icon: "success",
                     draggable: true
                 });
-                navigate('/')
+                navigate(from, { replace: true });
             })
             .catch(error => {
                 Swal.fire({
@@ -46,7 +48,7 @@ const LogIn = () => {
                     icon: "success",
                     draggable: true
                 });
-                navigate('/')
+                navigate(from, { replace: true });
             })
             .catch(error => {
                 Swal.fire({
@@ -59,10 +61,10 @@ const LogIn = () => {
     return (
         <div className='w-screen h-screen box-content overflow-hidden relative'>
             <div className='w-full h-full'>
-                <img src="./auth.png" alt="" className='h-full w-full' />
+                <img src="/auth.png" alt="" className='h-full w-full' />
             </div>
             <h2 className='absolute top-[15%] left-[13%] text-5xl font-bold text-[#333333]'>Gardening<br></br>Community Login</h2>
-            <div className="flex flex-col items-center absolute top-[32%] w-1/3 left-[13%]">
+            <div className="flex flex-col items-center absolute top-[32%] w-2/3 md:w-1/3 left-[13%]">
                 <form onSubmit={handleLogin} className="w-full flex flex-col justify-center items-center gap-5">
 
                     <input type="email" className="outline-0 p-2.5 pl-4 rounded-full text-lg font-medium shadow w-full bg-white border-2 border-[#4CAF50] caret-green-800 text-green-800" placeholder="Email" name='email' />

@@ -78,17 +78,16 @@ const Header = () => {
                 {
                     (user && !loader) ?
                         <div className="dropdown dropdown-end">
-                            <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar w-14">
-                                <div className="w-full rounded-full">
-                                    <Loading>
-                                        <img
-                                            alt="Tailwind CSS Navbar component"
-                                            src={`${userPhoto
-                                                ? userPhoto : "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"}`} className='' />
-                                    </Loading>
-
-
-
+                            <div className="tooltip" data-tip={user.displayName}>
+                                <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar w-14">
+                                    <div className="w-full rounded-full">
+                                        <Loading>
+                                            <img
+                                                alt="Tailwind CSS Navbar component"
+                                                src={`${userPhoto
+                                                    ? userPhoto : "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"}`} className='' />
+                                        </Loading>
+                                    </div>
                                 </div>
                             </div>
                             <ul

@@ -7,7 +7,9 @@ const Layout = () => {
     return (
         <div>
             <Header></Header>
-            <Outlet></Outlet>
+            <div className='px-2 lg:px-0'>
+                <Outlet></Outlet>
+            </div>
             <Footer></Footer>
         </div>
     );

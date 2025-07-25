@@ -1,6 +1,6 @@
 import React, { use, useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../../Auth/AuthContext/AuthContext';
 import Swal from 'sweetalert2';
 import { FaEye, FaEyeSlash } from "react-icons/fa";
@@ -8,6 +8,9 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 const SignUp = () => {
     const [toggle, setToggle] = useState(true);
     const { signup, googleSingin } = use(AuthContext);
+    const navigate = useNavigate();
+    const location = useLocation();
+    const from = location.state || '/';
     const handleSignUp = (e) => {
         e.preventDefault();
         const form = e.target;
@@ -56,6 +59,7 @@ const SignUp = () => {
                     icon: "success",
                     draggable: true
                 });
+                navigate(from, { replace: true })
             })
             .catch(error => {
                 console.log(error)
@@ -70,11 +74,13 @@ const SignUp = () => {
     const handleSignInWithGoogle = () => {
         googleSingin()
             .then(result => {
+                console.log(result)
                 Swal.fire({
                     title: "Your Google Singin is successful",
                     icon: "success",
                     draggable: true
                 });
+                navigate(from, { replace: true })
             })
             .catch(error => {
                 Swal.fire({
@@ -90,7 +96,7 @@ const SignUp = () => {
                 <img src="./auth.png" alt="" className='h-full w-full' />
             </div>
             <h2 className='absolute top-[8%] left-[13%] text-4xl font-bold text-[#333333]'>Gardening<br></br>Community Signup</h2>
-            <div className="flex flex-col items-center absolute top-[22%] w-1/3 left-[13%]">
+            <div className="flex flex-col items-center absolute top-[22%] w-2/3 md:w-1/3 left-[13%]">
                 <form onSubmit={handleSignUp} className="w-full flex flex-col justify-center items-center gap-5">
 
                     <input type="text" className="outline-0 p-2 pl-4 rounded-full text-lg font-semibold shadow w-full bg-white border-2 border-[#4CAF50] caret-green-800 text-green-800" placeholder="Name" name='name' />

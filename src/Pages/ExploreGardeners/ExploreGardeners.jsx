@@ -18,7 +18,7 @@ const ExploreGardeners = () => {
                 <hr />
                 <p className='text-lg text-text-default mt-5 font-lora'>Dive into the heart of our community and discover the passionate individuals who are truly making our garden grow! Our "Featured Gardeners" are active and inspiring members who generously share their knowledge, innovative techniques, and love for all things green. From urban balcony experts to composting champions, each profile offers a glimpse into their unique gardening journey and valuable contributions. Get inspired, learn from their experiences, and connect with fellow enthusiasts who are cultivating a greener world, one tip at a time</p>
             </div>
-            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
+            <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5'>
                 <Fade cascade damping={0.15} triggerOnce>
                     {
                         allGardeners.map(profile => <GardenrsCard key={profile._id} profile={profile}></GardenrsCard>)
